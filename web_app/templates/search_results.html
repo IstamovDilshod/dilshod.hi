@@ -1,0 +1,259 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>Qidiruv natijalari</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #1d3557;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        form {
+            margin-bottom: 100px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        input[type="text"] {
+            width: 300px;
+            padding: 10px;
+            border: 1px solid #bbb;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        button {
+            padding: 10px 16px;
+            background: #457b9d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d3557;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .navbar {
+            background-color: #fff;
+            border-radius: 10px;
+        }
+
+        .arrow-left {
+            width: 50px;
+            height: 50px;
+            background-color: white;
+            border: 1px solid #163b6d;
+            border-radius: 50px;
+            margin-top: 50px;
+        }
+
+        .arrow-left:hover {
+            color: #16324f;
+            background-color: white;
+            border: 1px solid #16324f;
+        }
+
+        .navbar {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-link {
+            text-decoration: none;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: #1e3b68;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4b5563;
+            font-weight: 500;
+            font-size: 15px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        /* AI Link - e'tiborni tortuvchi uslub */
+        .ai-link {
+            color: #ef4444 !important;
+            background: rgba(239, 68, 68, 0.08);
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .ai-link:hover {
+            background: rgba(239, 68, 68, 0.15);
+            transform: translateY(-1px);
+        }
+
+        /* Burger Menu */
+        .burger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .burger span {
+            width: 25px;
+            height: 3px;
+            background: #1e3b68;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .burger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                background: white;
+                padding: 20px;
+                border-bottom: 1px solid #e5e7eb;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.05);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                width: 100%;
+                padding: 12px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo-link">
+                <div class="logo">VocabMaster</div>
+            </a>
+
+            <nav class="nav-links" id="navMenu">
+                <a href="/">Home</a>
+                <a href="{% url 'ai_add_words' %}" class="ai-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="22px" viewBox="0 -960 960 960" width="22px"
+                        fill="currentColor">
+                        <path
+                            d="M200-280v80-560 480Zm480 160H280q-66 0-113-47t-47-113v-400q0-66 47-113t113-47h201v80H280q-33 0-56.5 23.5T200-680v400q0 33 23.5 56.5T280-200h400q33 0 56.5-23.5T760-280v-201h80v201q0 66-47 113t-113 47Zm60-440q-6 0-8-6-16-61-60.5-105.5T566-732q-6-2-6-8 0-7 6-8 61-16 105.5-60.5T732-914q2-6 8-6t8 6q16 61 60.5 105.5T914-748q6 1 6 8 0 6-6 8-61 16-105.5 60.5T748-566q-1 6-8 6Z" />
+                    </svg>
+                    <span>AI</span>
+                </a>
+                <a href="{% url 'words' %}">Words</a>
+                <a href="/#categories">Categories</a>
+                <a href="{% url 'dictionary_lookup' %}">Dictionary</a>
+            </nav>
+
+            <button class="burger" id="burger" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+    <a href="/">
+        <button class="arrow-left">
+            <i class="fa-solid fa-arrow-left fa-xl" style="color: #163b6d;"></i>
+        </button>
+    </a>
+    <h1>Qidiruv natijalari</h1>
+
+    <form action="{% url 'search_words' %}" method="GET">
+        <input type="text" name="q" placeholder="So'z qidiring..." value="{{ query }}">
+        <button type="submit">Qidirish</button>
+    </form>
+
+    {% if query %}
+    <p style="text-align: center;"><strong>"{{ query }}"</strong> bo‘yicha natijalar:</p>
+
+    {% if results %}
+    {% for word in results %}
+    <div
+        style="border:1px solid #ccc; padding:15px; margin:10px 0; border-radius: 10px; box-shadow: #1d3557 3px 3px 6px 3px;">
+        <h3>{{ word.word }}</h3>
+        <p><strong>Meaning:</strong> {{ word.meaning }}</p>
+        <p><strong>Example:</strong> {{ word.example }}</p>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p style="text-align: center;">Hech narsa topilmadi.</p>
+    {% endif %}
+    {% endif %}
+
+</body>
+
+</html>

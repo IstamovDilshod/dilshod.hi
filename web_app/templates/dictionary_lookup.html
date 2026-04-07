@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dictionary Lookup</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            margin-bottom: 20px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: #1d3557;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 14px;
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 14px 20px;
+            background: #1d3557;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #16324f;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e9f2ff;
+            color: #1d3557;
+            padding: 6px 12px;
+            border-radius: 20px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .definition-box {
+            border-left: 4px solid #457b9d;
+            background: #f9fbff;
+            padding: 14px;
+            margin: 12px 0;
+            border-radius: 10px;
+        }
+
+        .muted {
+            color: #666;
+        }
+
+        .error {
+            color: #b00020;
+            font-weight: bold;
+        }
+
+        audio {
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .top-info p {
+            margin: 6px 0;
+        }
+
+        .arrow-left {
+            border-radius: 50px;
+            width: 50px;
+            height: 50px;
+            background-color: white;
+            border: 1px solid #163b6d;
+            margin-top: -50px;
+            cursor: pointer;
+
+        }
+
+        .arrow-left:hover {
+            color: #16324f;
+            background-color: white;
+            border: 1px solid #16324f;
+        }
+
+        .arrow-left i {
+            margin-left: -8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <a href="/">
+            <button class="arrow-left">
+                <i class="fa-solid fa-arrow-left fa-xl" style="color: #163b6d;"></i>
+            </button>
+        </a>
+        <br><br><br>
+
+        <div class="card">
+            <h1>📘 Online Dictionary</h1>
+
+            <form method="GET" action="{% url 'dictionary_lookup' %}">
+                <input type="text" name="q" placeholder="Any word yozing..." value="{{ query }}">
+                <button type="submit">Qidirish</button>
+            </form>
+
+            {% if error %}
+            <p class="error">{{ error }}</p>
+            {% endif %}
+        </div>
+
+        {% if normalized_word %}
+        <div class="card top-info">
+            <h2>{{ normalized_word|title }}</h2>
+            <p><strong>Tarjimasi:</strong> {{ translated_word }}</p>
+
+            {% if phonetic %}
+            <p><strong>Phonetic:</strong> {{ phonetic }}</p>
+            {% endif %}
+
+            {% if audio %}
+            <audio controls>
+                <source src="{{ audio }}" type="audio/mpeg">
+                Browser audio ni qo‘llamayapti.
+            </audio>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% for meaning in meanings %}
+        <div class="card">
+            <h3>{{ meaning.part_of_speech|title }}</h3>
+
+            {% for d in meaning.definitions %}
+            <div class="definition-box">
+                <p><strong>Definition (EN):</strong> {{ d.definition_en }}</p>
+                <p><strong>Ma'nosi (UZ):</strong> {{ d.definition_uz }}</p>
+
+                {% if d.example_en %}
+                <p><strong>Example (EN):</strong> {{ d.example_en }}</p>
+                <p><strong>Misol (UZ):</strong> {{ d.example_uz }}</p>
+                {% endif %}
+
+                {% if d.synonyms %}
+                <p><strong>Synonyms:</strong></p>
+                {% for syn in d.synonyms %}
+                <span class="badge">{{ syn }}</span>
+                {% endfor %}
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+    </div>
+</body>
+
+</html>

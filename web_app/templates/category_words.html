@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<head>
+    <link rel="stylesheet" href="">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<style>
+    .words-section {
+        max-width: 1200px;
+        margin: 60px auto;
+        padding: 0 20px;
+    }
+
+    .words-title {
+        text-align: center;
+        font-size: 42px;
+        font-weight: 700;
+        color: #163b6d;
+        margin-bottom: 40px;
+    }
+
+    .words-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 25px;
+    }
+
+    .word-card {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 25px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+    }
+
+    .word-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    .word-card h3 {
+        font-size: 28px;
+        color: #0f172a;
+        margin-bottom: 18px;
+        text-transform: capitalize;
+    }
+
+    .word-card p {
+        font-size: 17px;
+        line-height: 1.7;
+        color: #374151;
+        margin-bottom: 12px;
+    }
+
+    .word-card strong {
+        color: #111827;
+    }
+
+    .no-words {
+        text-align: center;
+        font-size: 18px;
+        color: #6b7280;
+        margin-top: 30px;
+    }
+
+
+    button {
+        border-radius: 50px;
+        width: 50px;
+        height: 50px;
+        background-color: white;
+        border: 1px solid #163b6d;
+        margin-top: -50px;
+
+    }
+
+    button i {
+        fill: white;
+    }
+</style>
+
+<a href="/">
+    <button>
+        <i class="fa-solid fa-arrow-left fa-xl" style="color: #163b6d;"></i>
+    </button>
+</a>
+<br><br><br>
+
+<h1>{{ category.name }} Words</h1><br><br><br>
+
+<div class="words-container">
+    {% for item in words %}
+    <div class="word-card">
+        <h2>{{ item.word }}</h2>
+        <p><strong>Meaning:</strong> {{ item.meaning }}</p>
+        <p><strong>Example:</strong> {{ item.example }}</p>
+    </div>
+    {% empty %}
+    <p>No words available in this category.</p>
+    {% endfor %}
+</div>
+{% endblock %}

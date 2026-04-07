@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .categories-container {
+        text-align: center;
+        display: flex;
+        justify-content: space-around;
+        gap: 40px;
+        /* height: 30px; */
+    }
+
+    h1 {
+        text-align: center;
+        color: blue;
+        margin-top: -20px;
+    }
+</style>
+<h1>Vocabulary Categories</h1><br><br>
+
+<div class="categories-container">
+
+    {% for category in categories %}
+    <div class="category-card">
+        <h3>{{ category.name }}</h3>
+    </div>
+    {% empty %}
+    <p>No categories available</p>
+    {% endfor %}
+
+</div>
+{% endblock %}

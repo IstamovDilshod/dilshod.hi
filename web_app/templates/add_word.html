@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yangi so'z qo'shish</title>
+    <link rel="stylesheet" href="{% static 'css/add_word.css' %}">
+</head>
+<body>
+
+    <div class="page-wrapper">
+        <div class="form-card">
+            <div class="form-header">
+                <h1>Yangi so'z qo'shish</h1>
+                <p>Lug‘at bazasiga yangi so‘z kiriting</p>
+            </div>
+
+            <form method="POST" class="word-form">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="{{ form.word.id_for_label }}">Word</label>
+                    {{ form.word }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.meaning.id_for_label }}">Meaning</label>
+                    {{ form.meaning }}
+                </div>
+
+                <div class="form-group">
+                    <label for="{{ form.example.id_for_label }}">Example</label>
+                    {{ form.example }}
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="{{ form.synonym.id_for_label }}">Synonym</label>
+                        {{ form.synonym }}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="{{ form.category.id_for_label }}">Category</label>
+                        {{ form.category }}
+                    </div>
+                </div>
+
+                <div class="form-group small-field">
+                    <label for="{{ form.level.id_for_label }}">Level</label>
+                    {{ form.level }}
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="save-btn">Saqlash</button>
+                    <a href="{% url 'home' %}" class="back-btn">Orqaga qaytish</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

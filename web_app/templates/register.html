@@ -1,0 +1,179 @@
+<style>
+    .register-section {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+        background: #f3f4f6;
+    }
+
+    .register-card {
+        width: 100%;
+        max-width: 520px;
+        background: #ffffff;
+        border-radius: 24px;
+        padding: 40px 36px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .register-card h1 {
+        font-size: 54px;
+        font-weight: 700;
+        color: #1e1fae;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .register-subtitle {
+        text-align: center;
+        font-size: 18px;
+        color: #4b5563;
+        margin-bottom: 30px;
+        line-height: 1.5;
+    }
+
+    .register-form {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group label {
+        font-size: 18px;
+        font-weight: 600;
+        color: #111827;
+        margin-bottom: 8px;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 14px 16px;
+        font-size: 16px;
+        border: 1.5px solid #d1d5db;
+        border-radius: 14px;
+        outline: none;
+        transition: 0.3s ease;
+        background: #ffffff;
+    }
+
+    .form-input:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .form-input::placeholder {
+        color: #9ca3af;
+    }
+
+    .help-text {
+        display: block;
+        margin-top: 8px;
+        font-size: 13px;
+        color: #6b7280;
+        line-height: 1.5;
+    }
+
+    .help-text ul {
+        margin-top: 8px;
+        padding-left: 18px;
+    }
+
+    .error-text {
+        margin-top: 6px;
+        font-size: 14px;
+        color: #dc2626;
+    }
+
+    .register-btn {
+        width: 100%;
+        margin-top: 10px;
+        padding: 15px;
+        border: none;
+        border-radius: 14px;
+        background: #2563eb;
+        color: #ffffff;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    .register-btn:hover {
+        background: #1d4ed8;
+        transform: translateY(-2px);
+    }
+
+    .register-btn:active {
+        transform: translateY(0);
+    }
+
+    .error-box {
+        background: #fee2e2;
+        color: #b91c1c;
+        padding: 12px 14px;
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+
+    .error-text {
+        color: #dc2626;
+        font-size: 14px;
+        margin-top: 6px;
+    }
+</style>
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="register-section">
+    <div class="register-card">
+        <h1>Create Account</h1>
+        <p class="register-subtitle">Join and start learning IELTS vocabulary smarter.</p>
+
+        <form method="POST" class="register-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+            <div class="error-box">
+                {% for error in form.non_field_errors %}
+                <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label for="{{ form.username.id_for_label }}">Username</label>
+                {{ form.username }}
+                {% for error in form.username.errors %}
+                <p class="error-text">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.password1.id_for_label }}">Password</label>
+                {{ form.password1 }}
+                {% for error in form.password1.errors %}
+                <p class="error-text">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.password2.id_for_label }}">Confirm Password</label>
+                {{ form.password2 }}
+                {% for error in form.password2.errors %}
+                <p class="error-text">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="register-btn">Sign Up</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

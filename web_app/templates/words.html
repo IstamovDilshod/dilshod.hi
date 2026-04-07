@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+<style>
+    .words-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:20px;
+    margin-top:20px;
+}
+
+.word-card{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.word-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+.word-card h2{
+    margin-bottom:12px;
+    color:#1e293b;
+    font-size:22px;
+}
+
+.word-card p{
+    margin-bottom:10px;
+    color:#444;
+    line-height:1.5;
+}
+h1{
+    color: black;
+    text-align: center;
+}
+button{
+    border-radius: 50px;
+    width: 50px;
+    height: 50px;
+    background-color: white;
+    border: 1px solid #163b6d;
+    margin-top: -50px;
+    cursor: pointer;
+
+}
+</style>
+
+<a href="/">
+<button>
+    <i class="fa-solid fa-arrow-left fa-xl" style="color: #163b6d;"></i>
+</button>
+</a>
+
+
+
+<h1>Vocabulary Words</h1>
+
+<div class="words-container">
+    {% for item in words %}
+        <div class="word-card">
+            <h2>{{ item.word }}</h2>
+            <p><strong>Meaning:</strong> {{ item.meaning }}</p>
+            <p><strong>Example:</strong> {{ item.example }}</p>
+            <p><strong>Category:</strong> {{ item.category.name }}</p>
+        </div>
+    {% empty %}
+        <p>No words available.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}
